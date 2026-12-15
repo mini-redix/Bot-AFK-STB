@@ -247,17 +247,17 @@ def lancer_sequence(duree):
 
 
         # ETAPE Z 3sec
-        afficher_status("ETAPE 6 : Z PENDANT 3S")
+        afficher_status("ETAPE 6 : Z PENDANT 4S")
         
-        appuyer_pendant("z", 3)
+        appuyer_pendant("z", 4)
         
         if stop_event.is_set():
             break
 
         # ETAPE Q 0.75s
-        afficher_status("ETAPE 7 : Q PENDANT 0.75S")
+        afficher_status("ETAPE 7 : d PENDANT 1s")
 
-        appuyer_pendant("q", 0.75)
+        appuyer_pendant("d", 1)
 
         if stop_event.is_set():
             break
