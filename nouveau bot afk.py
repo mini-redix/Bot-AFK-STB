@@ -3,7 +3,7 @@ import pyautogui
 import time
 import tkinter as tk
 import threading
-
+#test
 # ================= CONFIGURATION =================
 
 POS_LANCEMENT = (248, 940)
