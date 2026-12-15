@@ -6,9 +6,13 @@ import threading
 #test
 # ================= CONFIGURATION =================
 
+# POSTIONS PREDEFINIES
 POS_LANCEMENT = (248, 940)
 POS_SORTIE = (1693, 68)
 POS_TELEPORTATION = (1471, 182)
+POS_LUCK_1 = (985, 779)
+POS_LUCK_2 = (962, 486)
+
 
 TEMPS_NORMAL = 7200       # 2 heures
 TEMPS_TEST = 180          # 3 minutes
@@ -157,6 +161,7 @@ def toggle_auto_e():
         activer_auto_e()
 
 
+
 # ================= BOT =================
 def sortie_game():
 
@@ -196,7 +201,7 @@ def lancer_sequence(duree):
 
     while not stop_event.is_set():
 
-        # ETAPE 1
+        # ETAPE
         afficher_status("ETAPE 1 : LANCEMENT")
 
         if attendre(3):
@@ -204,7 +209,7 @@ def lancer_sequence(duree):
 
         pyautogui.moveTo(*POS_LANCEMENT)
 
-        # ETAPE 2
+        # ETAPE
         afficher_status("ETAPE 2 : CLIC")
 
         if attendre(2):
@@ -212,13 +217,13 @@ def lancer_sequence(duree):
 
         pyautogui.click(button="left")
 
-        # ETAPE 3
+        # ETAPE
         afficher_status("ETAPE 3 : ATTENTE 60S")
 
         if attendre(60):
             break
 
-        # ETAPE 4
+        # ETAPE
         afficher_status("ETAPE 4 : 10 APPUIS SUR Z")
 
         for i in range(10):
@@ -226,12 +231,74 @@ def lancer_sequence(duree):
                 break
             pyautogui.press("z")
 
-        # ETAPE 5
+        # ETAPE
         afficher_status("ETAPE 5 : ATTENTE 5S")
 
         if attendre(5):
             break
 
+
+
+
+
+#######################################
+
+
+
+
+        # ETAPE Z 3sec
+        afficher_status("ETAPE 6 : Z PENDANT 3S")
+        
+        appuyer_pendant("z", 3)
+        
+        if stop_event.is_set():
+            break
+
+        # ETAPE Q 0.75s
+        afficher_status("ETAPE 7 : Q PENDANT 0.75S")
+
+        appuyer_pendant("q", 0.75)
+
+        if stop_event.is_set():
+            break
+
+        # ETAPE
+        afficher_status("ETAPE 8 : 1 APPUI SUR E")
+
+        for i in range(1):
+            if stop_event.is_set():
+                break
+            pyautogui.press("e")
+
+        # ETAPE aller a pos_luck1
+        afficher_status("ETAPE 9 : ALLER A LUCK 1")
+        pyautogui.moveTo(POS_LUCK_1)
+        pyautogui.click(button='left')
+
+
+        # ETAPE aller a pos_luck2
+        afficher_status("ETAPE 10 : ALLER A LUCK 2")
+        pyautogui.moveTo(POS_LUCK_2)
+        pyautogui.click(button='left')
+
+        # ETAPE appuyer echap 
+        pyautogui.click(button='echap')
+
+
+
+
+
+
+
+
+#################################################@
+
+
+
+
+
+
+        # ETAPE 
         afficher_status("ETAPE 5 : S PENDANT 5.5S")
 
         appuyer_pendant("s", 5.5)
@@ -239,7 +306,8 @@ def lancer_sequence(duree):
         if stop_event.is_set():
             break
 
-        # ETAPE 6
+
+        # ETAPE
         afficher_status("ETAPE 6 : Q PENDANT 25S")
 
         appuyer_pendant("q", 25)
@@ -247,24 +315,24 @@ def lancer_sequence(duree):
         if stop_event.is_set():
             break
 
-        # ETAPE 7
+        # ETAPE
         afficher_status("ETAPE 7 : SHIFT + CLIC DROIT")
 
         pyautogui.press("shift")
         pyautogui.click(button="right")
 
-        # ETAPE 8
+        # ETAPE
         afficher_status("ETAPE 8 : AUTO E ACTIVÉ")
 
         activer_auto_e()
 
-        # ETAPE 9
+        # ETAPE
         afficher_status("ETAPE 9 : ATTENTE")
 
         if attendre(duree):
             break
 
-        # ETAPE 10
+        # ETAPE
         afficher_status("ETAPE 10 : ARRÊT AUTO E")
 
         desactiver_auto_e()
@@ -272,7 +340,7 @@ def lancer_sequence(duree):
         if stop_event.is_set():
             break
 
-        # ETAPE 11
+        # ETAPE
         resultat = sortie_game()
         if stop_event.wait(1):
             break
